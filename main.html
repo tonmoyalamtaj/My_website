@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title style="color: blue;">Downloader</title>
+        <script type="text/javascript" src="/eel.js"></script>
+    </head>
+    <style>
+    body {
+        justify-content: center;
+        background-color: rgb(60, 60, 166);
+        }
+    </style>
+    <body>
+        <h1 style="color: aliceblue; background-color: blue; display: flex; justify-content: center; align-items: center;">Downloader</h1>
+        <br>
+        <div style="margin-left: 35%; margin-right: 30%; color: rgb(80, 80, 186); gap: 20%; display: flex;">
+        <input type="text" placeholder="Enter Youtube link" id = "User_input_link" onkeydown="if(event.key == 'Enter') link_chekcer()">
+        </div>
+        <p id="islinkok" style="color: red; background-color: black;">Wait...</p>
+        <script>
+            async function link_chekcer(){
+                let user_link = document.getElementById("User_input_link").value;
+                let result = await eel.vidio_link_cheker(user_link)();
+                if(result[2] === true){
+                    document.getElementById("islinkok").innerText = result[1];
+                    document.getElementById("islinkok").style.color = 'green'
+                }
+                if(result[2] === false){
+                document.getElementById("islinkok").innerText = result[1];
+                document.getElementById("islinkok").style.color = 'red'
+
+                }
+            }
+        </script>
+        <div style="margin-left: 35%;
+         margin-right: 30%; 
+         color: rgb(80, 80, 186);
+          gap: 20%; 
+          display: flex;">
+        <input type="text" placeholder="File Name" id="File_name">
+        </div>
+        <h3 style="color: aliceblue;
+         background-color: blue;
+          display: flex; 
+          justify-content: center; 
+          align-items: center;">Video Quality</h1>
+        <div style="margin-right: auto;
+        margin-left: auto;
+        color: white;
+        gap: 20%;
+        display: flex;
+        justify-content: center;
+        max-width: 90%;">
+            <button onclick="vq_bestjs()">Best</button>
+            <button onclick="vq_1080pjs()">1080p</button>
+            <button onclick="vq_720pjs()">720p</button>
+            <button onclick="vq_480pjs()">480p</button>
+            <button onclick="vq_worstjs()">Worst</button>
+        </div>
+        <p id = "howthevq" style="color: red; background-color: black;">wait...</p>
+       <script>
+            async function vq_bestjs(){
+            let results = await eel.vq_best()();
+            if(results) {
+                document.getElementById("howthevq").innerText = results;
+                document.getElementById("howthevq").style.color = "green";
+                }
+            }
+            async function vq_worstjs(){
+                let results = await eel.vq_worst()();
+                if(results){
+                    document.getElementById("howthevq").innerText = results;
+                    document.getElementById("howthevq").style.color = "green";
+                }
+            }
+            async function vq_480pjs(){
+                let results = await  eel.vq_480p()();
+                document.getElementById("howthevq").innerText = results;
+                document.getElementById("howthevq").style.color = "green";
+            }
+            async function vq_1080pjs(){
+                let results = await  eel.vq_1080p()();
+                document.getElementById("howthevq").innerText = results;
+                document.getElementById("howthevq").style.color = "green";
+            }
+            async function vq_720pjs(){
+                let results = await  eel.vq_720p()();
+                document.getElementById("howthevq").innerText = results;
+                document.getElementById("howthevq").style.color = "green";
+            }
+            </script>
+
+        <h3 style="text-align: center; background-color: blue; color: wheat;">Video Formate</h3>
+        <div 
+        style="margin-left: auto;
+        max-width: 90%;
+        margin-right: auto;
+        display: flex;
+        justify-content: center;
+        gap : 20%;">
+            <button onclick="ff_mp4js()">.mp4</button>
+            <button onclick="ff_mkvjs()">mkv</button>
+            <button onclick="ff_webmjs()">webm</button>
+            <button onclick="ff_movjs()">mov</button>
+            
+        </div>
+        <p id = "ffo" style="color: red; background-color: black;">Defult .mp4</p>
+        <script>
+            async function ff_mp4js() {
+                let r = await eel.ff_mp4()();
+                document.getElementById("ffo").innerText = r;
+                document.getElementById("ffo").style.color ="green";}
+            async function ff_mkvjs() {
+                let r = await eel.ff_mkv()();
+                document.getElementById("ffo").innerText = r;
+                document.getElementById("ffo").style.color ="green";}
+            async function ff_webmjs() {
+                let r = await eel.ff_webm()();
+                document.getElementById("ffo").innerText = r;
+                document.getElementById("ffo").style.color ="green";}
+            async function ff_movjs() {
+                let r = await eel.ff_mov()();
+                document.getElementById("ffo").innerText = r;
+                document.getElementById("ffo").style.color ="green";}
+        </script>
+        <div style="display: flex; justify-content: center;">
+        <button style="max-width: 80%;
+        text-align: center;
+        background-color: skyblue;
+        height: 10%;
+        width: 100%;" onclick="file_downoloader()">Download</button>
+        </div>
+        <p id = "final_o"></p>
+        <script>
+            async function file_downoloader() {
+                let link = document.getElementById("User_input_link").value;
+                let fileName = document.getElementById("File_name").value;
+                document.getElementById("final_o").innerText = "Pleace Wait Your Video is downloading";
+                if(!link || link.trim() === ""){
+                    document.getElementById("final_o").innerText = ":( Sorry I don't find any link"
+                    return;
+                }
+                eel.file_downloader(link, fileName);
+            }
+        </script>
+    </body>
+</html>
